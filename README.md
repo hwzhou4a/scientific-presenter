@@ -6,23 +6,33 @@ Give Scientific Presenter a paper, slide draft, dataset, sketch or a few sentenc
 
 Built by **Haowen Zhou**. Feedback and suggestions are welcome! Email [hwzhou26@gmail.com](mailto:hwzhou26@gmail.com) or [open an issue](https://github.com/hwzhou4a/scientific-presenter/issues).
 
+## Get started
+
+**Using a chat assistant?** [Open the standalone prompt](https://raw.githubusercontent.com/hwzhou4a/scientific-presenter/main/scientific-presenter/references/portable.txt). Paste its contents before your request or attach the [text file](scientific-presenter/references/portable.txt) and ask the assistant to follow it. This shorter guide works without an installer.
+
+**Using an agent with skills?** [Download the full skill ZIP](scientific-presenter.zip) and extract the folder into your agent’s skills directory. For an existing Codex installation, use `~/.codex/skills/`. For project installs with a recent [GitHub CLI](https://cli.github.com/manual/gh_skill_install), run this example from your project root.
+
+```sh
+gh skill install hwzhou4a/scientific-presenter scientific-presenter --agent claude-code --scope project
+```
+
+Replace `claude-code` with your target, such as `codex`, `cursor`, `gemini-cli`, `github-copilot` or `opencode`. See the [compatibility guide](COMPATIBILITY.md) for 49 tested installation targets, project instructions and a quick check. File creation, rendering and memory depend on the host.
+
+If you previously installed `scientific-slides`, replace the old skill folder with `scientific-presenter`. Start a new conversation.
+
 ## Try it
 
-[Download the skill ZIP](scientific-presenter.zip) and extract the `scientific-presenter` folder into `~/.codex/skills/`. Alternatively, copy the [skill folder](scientific-presenter/) from this repository. Start a new Codex conversation and attach your materials. PowerPoint editing and rendering depend on the tools available in your environment.
+> Use Scientific Presenter to turn this paper into a 12-minute journal club. Show me the main story and which figures you would keep in reserve. Once we agree on the flow, handle the design.
 
-> Use $scientific-presenter to turn this paper into a 12-minute journal club. Show me the main story and which figures you would keep in reserve. Once we agree on the flow, handle the design.
-
-> Use $scientific-presenter to refine my draft. Keep my lab’s template and all the original figures. Let me choose between two color combinations before you finish.
+> Use Scientific Presenter to refine my draft. Keep my lab’s template and all the original figures. Let me choose between two color combinations before you finish.
 
 Choose how much to direct. Delegate the details, review major decisions, work slide by slide or keep control of one topic. Upload a template to borrow its layout, colors or both.
 
-If you previously installed `scientific-slides`, replace the old skill folder with `scientific-presenter` and use `$scientific-presenter` in new conversations.
-
 ## Scientific illustration
 
-> Use $scientific-presenter to make a standalone plot from these observations. Show me a dot plot and a bar plot with individual points. Let me choose the colors, then export SVG and a high-resolution PNG.
+> Use Scientific Presenter to make a standalone plot from these observations. Show me a dot plot and a bar plot with individual points. Let me choose the colors, then export SVG and a high-resolution PNG.
 
-> Use $scientific-presenter to assemble these results into a two-panel publication figure. Choose the display and palette for me. Include the figure legend and send a PDF.
+> Use Scientific Presenter to assemble these results into a two-panel publication figure. Choose the display and palette for me. Include the figure legend and send a PDF.
 
 Figure requests skip the talk outline. Compare bar, dot, bar-and-dot, violin, box or paired plots when appropriate. Ask for a diagram or graphical abstract when the goal is to explain a mechanism. Keep your preferred groups, colors and output formats across a project. To reuse them in later projects, ask to save a [private style profile](scientific-presenter/references/preferences.md).
 

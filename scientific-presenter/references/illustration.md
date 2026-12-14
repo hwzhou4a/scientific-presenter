@@ -41,7 +41,7 @@ For composite panels, guide the eye in reading order with consistent panel lette
 
 ## Produce and verify
 
-Use the available figure tools. The numerical helper accepts individual observations only. Its supported values for `kind` are `dot`, `bar`, `bar-dots`, `box` and `violin`. Specify hex colors by group in `group_colors` or apply the selected base and combination with `theme` and `combo`. Give groups identical names across panels. Keep input files and generated outputs in a project directory outside the skill. For common grouped plots, [the optional plotting helper](../scripts/figure.py) accepts [a synthetic example](example-figure.json) and shares the skill palette. Run from the skill root with Python 3.10+, NumPy and Matplotlib 3.7+.
+Use the available figure tools. If the host offers a plot editor but no Python, use that editor with the same data, color roles and output checks. If neither plotting nor file generation is available, give the chart specification and legend plus reproducible source when useful. The numerical helper accepts individual observations only. Its supported values for `kind` are `dot`, `bar`, `bar-dots`, `box` and `violin`. Specify hex colors by group in `group_colors` or apply the selected base and combination with `theme` and `combo`. Give groups identical names across panels. Keep input files and generated outputs in a project directory outside the skill. For common grouped plots, [the optional plotting helper](../scripts/figure.py) accepts [a synthetic example](example-figure.json) and shares the skill palette. Run from the skill root with Python 3.10+, NumPy and Matplotlib 3.7+.
 
 ```sh
 python3 -m pip install -r scripts/figure-requirements.txt

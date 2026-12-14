@@ -9,6 +9,15 @@ description: Create or refine scientific presentations, journal clubs, standalon
 
 When preparing public examples, build a separate clean copy. Remove personal details, presenter dates and nonpublic content from slides, notes, cropped areas, masters, thumbnails, metadata and embedded assets. Keep scientific attribution, publication years and experimental time points. Check reuse rights, inspect rendered pages, then audit the exported package and publication files independently. Never publish source drafts or private style profiles.
 
+## Work with the available tools
+
+Use this skill in any host that can read these instructions. The interface metadata is optional. Resolve linked resources from the folder containing this file. The Python helpers are optional and need no particular model provider. Run examples from the skill folder with an available Python interpreter, writing work to a separate project folder. On Windows, use an available launcher such as `py -3` in place of `python3`. Do not assume shell access, persistent memory, internet access or a particular editor.
+
+- **Chat or limited context.** If the linked guides cannot be loaded, use the [standalone instructions](references/portable.txt) when accessible. Without files, work from pasted content and explain what could not be inspected. Never send research materials to another service to work around a missing tool.
+- **Interaction.** Use numbered text choices if selectable controls are unavailable. For unattended jobs, honor delegated decisions and explicit constraints. If input is missing, produce a provisional draft with assumptions and list any decisions reserved for the user. Do not infer approval.
+- **Production.** Use native presentation and plotting tools or available equivalents. With code but no file export, supply reproducible source plus instructions. For text-only delivery, give slide titles, evidence placement, credits, speaker notes and visibility, or a figure specification, labels, data mapping and legend. State any unmet format requirement. Never label an unrendered draft as an exported file.
+- **Verification.** Match checks to capabilities. If rendering, image inspection, editability tests or playback are unavailable, verify what you can and identify remaining limits. Use inline notes and explicit backup labels when the host cannot encode them natively.
+
 ## Choose the workflow before asking questions
 
 Infer the deliverable from the request, even when the input is a slide deck. Honor the user's choices and read [visual preferences](references/preferences.md) for both workflows.
