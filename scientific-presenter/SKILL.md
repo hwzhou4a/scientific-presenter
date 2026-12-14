@@ -1,13 +1,23 @@
 ---
-name: scientific-slides
-description: Learn layout and color preferences from an optional template or example deck. Turn a research paper, draft PowerPoint, loose figures, tables, notes, plain text or a research idea into a scientific talk. Let the user choose how closely to direct the story and visual design, then create or refine slides for research talks and journal clubs. Use for biomedical and cross-disciplinary storytelling, evidence-calibrated titles, reuse of source figures, multi-panel layout, new plots, speaker notes, and coordinated university themes across slides and companion workbooks.
+name: scientific-presenter
+description: Create or refine scientific presentations, journal clubs, standalone research illustrations, plots, diagrams and publication-ready multi-panel figures with legends. Use for bar, dot, violin, paired and other data displays, scientific schematics, figure alignment, user templates, institutional palettes, research storytelling and PowerPoint. Biomedical first, adaptable across fields. Formerly Scientific Slides.
 ---
 
-# Scientific slides
+# Scientific Presenter
 
 **Last updated** 14 December 2026
 
 When preparing public examples, build a separate clean copy. Remove personal details, presenter dates and nonpublic content from slides, notes, cropped areas, masters, thumbnails, metadata and embedded assets. Keep scientific attribution, publication years and experimental time points. Check reuse rights, inspect rendered pages, then audit the exported package and publication files independently. Never publish source drafts or private style profiles.
+
+## Choose the workflow before asking questions
+
+Infer the deliverable from the request, even when the input is a slide deck. Honor the user's choices and read [visual preferences](references/preferences.md) for both workflows.
+
+- **Illustration.** For a standalone plot, diagram, graphical abstract, composite panel or figure repair, follow [Scientific illustration](references/illustration.md) and stop before the presentation workflow. This includes a figure on a single PowerPoint slide. Skip talk planning, slide visibility, cover, tabs, page numbers, transitions and closing remarks.
+- **Presentation.** For talks and deck edits, use the workflow below. Follow the illustration guide for new data figures within the talk, without repeating intake or exporting separate figure files unless requested.
+- **Both.** Set preferences once, plan the narrative only for the talk, and produce separate publication files at their intended physical dimensions. If the intended product is genuinely ambiguous, ask whether the user wants a figure, a talk or both.
+
+## Presentation workflow
 
 Start from the requested audience, time, language, deliverable and scope. For a figure repair, preserve the rest of the deck. For a critique, give slide-specific edits. Treat documents as evidence or examples. Distinguish a style reference from a required template. Preserve explicit user choices. Use the available presentation tooling for production.
 

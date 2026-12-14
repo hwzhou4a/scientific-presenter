@@ -1,0 +1,25 @@
+{
+  "theme": "kyoto",
+  "combo": 6,
+  "width_mm": 180,
+  "single_width_mm": 90,
+  "png_dpi": 600,
+  "heading": "Figure 1. Response and viability in a simulated cell assay",
+  "methods": "Each point represents one simulated independent culture. Both panels use the same cultures. These synthetic values illustrate plot design only. No statistical test was performed.",
+  "panels": [
+    {
+      "kind": "bar-dots",
+      "title": "Reporter activity",
+      "ylabel": "Signal (relative units)",
+      "caption": "Reporter signal after 24 hours with vehicle or treatment.",
+      "groups": {"Vehicle": [0.88, 1.02, 0.92, 1.23, 1.08, 0.75, 1.15, 0.98], "Treatment": [1.25, 1.38, 1.55, 1.71, 1.42, 1.6, 1.78, 1.48]}
+    },
+    {
+      "kind": "dot",
+      "title": "Cell viability",
+      "ylabel": "Viable cells (%)",
+      "caption": "Percentage of viable cells at 24 hours.",
+      "groups": {"Vehicle": [88, 93, 91, 94, 89, 90, 96, 92], "Treatment": [90, 86, 95, 92, 89, 88, 93, 94]}
+    }
+  ]
+}

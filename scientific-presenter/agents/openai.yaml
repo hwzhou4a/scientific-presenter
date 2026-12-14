@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Presenter"
+  short_description: "Design scientific talks, figures and publication panels"
+  default_prompt: "Use $scientific-presenter to create or refine a research talk, plot, figure panel or scientific diagram. Follow my preferred level of involvement and visual style."

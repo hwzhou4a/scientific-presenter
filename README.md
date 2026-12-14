@@ -1,20 +1,41 @@
-# Scientific Slides
+# Scientific Presenter
 
-**Hold your audience’s attention. Spend less of yours on slides.**
+**Hold your audience’s attention. Spend less of yours on slides and figures.**
 
-Start with a paper, a rough PowerPoint, a folder of figures or a few sentences. Scientific Slides helps you decide what to show, when to show it and what to leave in the speaker notes. It is designed for biomedical talks and journal clubs, with guidance for other research fields.
+Give Scientific Presenter a paper, slide draft, dataset, sketch or a few sentences. It can help you tell a research story or design a figure for publication. Choose how closely you want to direct the work. It is designed for biomedical research and adapts to other fields.
 
-Built by **Haowen Zhou**. Feedback and suggestions are welcome! Email [hwzhou26@gmail.com](mailto:hwzhou26@gmail.com) or [open an issue](https://github.com/hwzhou4a/scientific-slides/issues).
+Built by **Haowen Zhou**. Feedback and suggestions are welcome! Email [hwzhou26@gmail.com](mailto:hwzhou26@gmail.com) or [open an issue](https://github.com/hwzhou4a/scientific-presenter/issues).
 
 ## Try it
 
-[Download the skill ZIP](scientific-slides.zip) and extract the `scientific-slides` folder into `~/.codex/skills/`. Alternatively, copy the [skill folder](scientific-slides/) from this repository. Start a new Codex conversation and attach your materials. PowerPoint editing and rendering depend on the tools available in your environment.
+[Download the skill ZIP](scientific-presenter.zip) and extract the `scientific-presenter` folder into `~/.codex/skills/`. Alternatively, copy the [skill folder](scientific-presenter/) from this repository. Start a new Codex conversation and attach your materials. PowerPoint editing and rendering depend on the tools available in your environment.
 
-> Use $scientific-slides to turn this paper into a 12-minute journal club. Show me the main story and which figures you would keep in reserve. Once we agree on the flow, handle the design.
+> Use $scientific-presenter to turn this paper into a 12-minute journal club. Show me the main story and which figures you would keep in reserve. Once we agree on the flow, handle the design.
 
-> Use $scientific-slides to refine my draft. Keep my lab’s template and all the original figures. Let me choose between two color combinations before you finish.
+> Use $scientific-presenter to refine my draft. Keep my lab’s template and all the original figures. Let me choose between two color combinations before you finish.
 
 Choose how much to direct. Delegate the details, review major decisions, work slide by slide or keep control of one topic. Upload a template to borrow its layout, colors or both.
+
+If you previously installed `scientific-slides`, replace the old skill folder with `scientific-presenter` and use `$scientific-presenter` in new conversations.
+
+## Scientific illustration
+
+> Use $scientific-presenter to make a standalone plot from these observations. Show me a dot plot and a bar plot with individual points. Let me choose the colors, then export SVG and a high-resolution PNG.
+
+> Use $scientific-presenter to assemble these results into a two-panel publication figure. Choose the display and palette for me. Include the figure legend and send a PDF.
+
+Figure requests skip the talk outline. Compare bar, dot, bar-and-dot, violin, box or paired plots when appropriate. Ask for a diagram or graphical abstract when the goal is to explain a mechanism. Keep your preferred groups, colors and output formats across a project. To reuse them in later projects, ask to save a [private style profile](scientific-presenter/references/preferences.md).
+
+| Deliverable | Default output |
+|---|---|
+| Single plot or diagram | SVG and high-resolution PNG, normally 600 dpi at final size |
+| Multi-panel figure | PowerPoint or PDF with a publication-style legend. Delegated export defaults to PDF. |
+
+[Download the example PDF](demonstrations/simulated-assay.pdf) or [inspect the synthetic data](scientific-presenter/references/example-figure.json). The two panels use the same group colors and different summaries. All values are simulated.
+
+![Simulated reporter activity and cell viability with a two-panel figure legend](demonstrations/simulated-assay.png)
+
+The [illustration guide](scientific-presenter/references/illustration.md) includes reproducible commands. The optional [plotting dependencies](scientific-presenter/scripts/figure-requirements.txt) are separate from the PowerPoint tools.
 
 ## Two journal clubs
 
@@ -41,9 +62,9 @@ Both examples include presenter cues and citations. Use PowerPoint slide show mo
 - Give each slide a question or finding that the evidence supports.
 - Reuse published figures and original tables. Align comparable axes and data features even when image margins differ.
 - Keep animation rare. Reveal a second part only when the audience needs to look at the first part separately.
-- Use the [nine color studies](scientific-slides/references/combinations.png) directly, adjust them or develop a new palette. Institutional colors are design references only. No affiliation or endorsement is implied.
+- Use the [nine color studies](scientific-presenter/references/combinations.png) directly, adjust them or develop a new palette. Institutional colors are design references only. No affiliation or endorsement is implied.
 
-The [optional Python helpers](scientific-slides/references/automation.md) support axis alignment, editable charts and validation. Install their [dependencies](scientific-slides/scripts/requirements.txt) only when needed.
+The [optional Python helpers](scientific-presenter/references/automation.md) support axis alignment, editable charts and validation. Install their [dependencies](scientific-presenter/scripts/requirements.txt) only when needed.
 
 ## Sharing and sources
 

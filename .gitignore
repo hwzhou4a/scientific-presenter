@@ -8,3 +8,5 @@ __pycache__/
 *.pptx
 !demonstrations/mitochondrial-transfer-pku.pptx
 !demonstrations/perforin-ferroptosis-ku.pptx
+preferences.json
+.scientific-presenter/

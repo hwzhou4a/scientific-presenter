@@ -1,0 +1,54 @@
+# Scientific illustration
+
+## Start with the scientific point
+
+Ask what the reader needs to compare or understand only if it is unclear. Inspect the supplied data, plots, tables, sketches, paper or style sample. For an existing illustration, change only the requested features. Keep source images intact and preserve any original table when adding a plot. Plot only supported values. Never infer individual observations from a summary, digitize values silently or invent sample sizes, significance or uncertainty.
+
+Use the [preference rules](preferences.md). Group unresolved choices in one short exchange. Show the recommended option first with a brief reason. Give selectable options and allow a free-text alternative. Skip questions answered by the brief or delegated to the assistant.
+
+- **Delegate.** Choose a defensible display, palette and output. Ask only for information that materially affects scientific validity or an explicit requirement.
+- **Major choices.** Offer two or three suitable displays, the base or palette, and the output together. Wait for decisions the user reserved.
+- **Detailed or by topic.** For retained decisions, compare the same data at the same scale, then refine group order, summary, points, error bars, axes, colors, typography, legend, dimensions and export. Provide a small preview before extending a style across many panels. Use [templates](templates.md) for supplied examples. No slide-by-slide planning.
+
+## Select the display from the evidence
+
+| Data or question | Useful options | Important distinction |
+|---|---|---|
+| Independent observations by group | Dot plot with summary, box with dots, bar with dots | Prefer showing actual observations. Define the bar height and interval. Start magnitude bars at zero. |
+| Distribution shape | Violin with points, box plot, empirical cumulative distribution | Use a violin only when sampling supports density estimation. Check smoothing and data bounds. With sparse, discrete or constant data, show the values directly. |
+| Matched samples | Paired dots with lines, change plot | Connect verified IDs only. Report complete pairs, missingness and subtraction direction. |
+| Summaries alone | Bar plot, point and interval, forest plot | Use the reported estimates and uncertainty. Never add synthetic dots or a violin. |
+| Continuous relationship or time course | Scatter with fit, trajectory, line with interval | Preserve numeric spacing, repeated measurements and independent units. Distinguish a fitted model from observed values. |
+| Matrix, differential result, image or survival | Heatmap, volcano, matched image fields, survival curves | Follow the applicable evidence rules in [layout](layout.md). Preserve scale bars, channel identity, censoring and group keys. |
+| Concept, mechanism or process | Scientific schematic, workflow, graphical abstract | Clarify the components and direction. Distinguish a proposed link from an observed one, define symbols and avoid causal arrows for associations. Do not substitute generated observations for measured evidence. |
+
+For bar-and-dot plots, label the summary explicitly. Keep horizontal jitter deterministic and avoid occlusion. Never use jitter to alter quantitative values. For biomedical data, distinguish biological units from technical repeats. For other fields, identify the unit justified by the design. Do not run an inferential test just to decorate a plot.
+
+## Design for the final size
+
+Use a restrained Nature-inspired style. The target journal's actual instructions and the user's physical dimensions take precedence. Check legibility at final print size. When unspecified, start around 90 mm for one plot and 180 mm for a wide composite, with 7–9 pt type and 0.6–1 pt strokes. These are working defaults. Do not import presentation-scale typography. Use consistent sans-serif text, clear units, short ticks, open plot frames and white space. Avoid excessive gridlines and repeated captions.
+
+Follow [Color roles](color.md) for the figure itself. Offer a template, existing palette, Kyoto, PKU, Harvard, CUHK, custom hex or delegation. A base guides newly drawn marks without adding a slide tab. Derive a palette freely from the nine examples. For detailed color control, show a small comparable selection after the base is settled. Preserve semantic roles and direction colors across all outputs. Use shape, line pattern or labels as redundant cues. Test grayscale, contrast and color-vision accessibility.
+
+For composite panels, guide the eye in reading order with consistent panel letters. Align internal data axes, homologous image features, row centers and labels across the grid. Check at final export size. Do not distort images, erase data or force unrelated axes to share limits.
+
+## Choose deliverables
+
+- **Single plot, schematic or diagram.** Default to an SVG with live text where possible plus a high-resolution PNG at the same aspect ratio. Use 600 dpi at intended physical size unless otherwise specified. For raster sources, preserve native resolution and disclose limitations. Wrapping a bitmap in SVG does not make it vector art.
+- **Figure panel or composite.** Offer a publication PDF or a PowerPoint figure page, each with a publication-level figure legend. When delegated without a preference, use PDF. For PowerPoint, make one clean figure page with individually movable panels, editable letters and an editable legend. Use a second legend page or companion text when necessary for legibility. Preserve scientific aspect ratios. Avoid a presentation cover or closing. For PDF, keep type and lines vector where possible, embed fonts and keep the legend with the figure or on a clearly linked page.
+- Honor requests for both formats, separate legend files, TIFF, transparent backgrounds, source code or other supported outputs. Distinguish an editable PowerPoint layout from an editable chart. Do not silently change an explicit format.
+- **Legend.** Write a short descriptive heading, then explain each letter in order. Identify the system, comparison, readout, units, sample size per group, independent unit, replicates, symbols, summary and uncertainty. Include the actual test, sidedness, adjustments and significance notation when used, plus scale bars, abbreviations and source credits where relevant. Define error bars even when there is no test. Omit irrelevant items. Request essential missing information or label the legend as a draft. Keep conclusions proportional to the evidence.
+
+## Produce and verify
+
+Use the available figure tools. The numerical helper accepts individual observations only. Its supported values for `kind` are `dot`, `bar`, `bar-dots`, `box` and `violin`. Specify hex colors by group in `group_colors` or apply the selected base and combination with `theme` and `combo`. Give groups identical names across panels. Keep input files and generated outputs in a project directory outside the skill. For common grouped plots, [the optional plotting helper](../scripts/figure.py) accepts [a synthetic example](example-figure.json) and shares the skill palette. Run from the skill root with Python 3.10+, NumPy and Matplotlib 3.7+.
+
+```sh
+python3 -m pip install -r scripts/figure-requirements.txt
+python3 scripts/figure.py references/example-figure.json output/panel
+python3 scripts/figure.py references/example-figure.json output/plot --only 1
+```
+
+The helper writes a composite PDF and text legend or a single SVG and PNG. Use presentation tooling for PowerPoint, with the same verified panels and legend. The helper is limited to simple independent groups. Use other plotting tools for matched data, models, richer panel arrangements and diagrams.
+
+Compare every mark, sample count and label against the source. Review symbol consistency, legends, line breaks, clipping, outliers and image resolution. Open exported files, check pixel dimensions or page size and confirm the SVG contains real vector content where intended. Inspect editable objects when requested. Note any unverified aspect.

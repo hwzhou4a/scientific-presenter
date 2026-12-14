@@ -13,3 +13,7 @@ Hannah N. Bell et al. “Perforin triggers iron-induced mitochondrial damage to 
 ## Reuse
 
 Both articles identify [Creative Commons Attribution–NonCommercial–NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) as their publication license. Original figure rights remain with their respective holders. Check the article and each panel’s credit line for exclusions and third-party material. Do not assume permission for commercial reuse or distribution of modified figures. No publisher, author or institution endorses these demonstrations.
+
+## Simulated assay
+
+The standalone PDF and its preview use [synthetic observations](../scientific-presenter/references/example-figure.json) created solely to demonstrate scientific figure styling. Neither journal article supplied these data.
