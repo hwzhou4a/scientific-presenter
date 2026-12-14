@@ -1,0 +1,168 @@
+{
+  "charts": [
+    {
+      "slide": 1,
+      "name": "column",
+      "box": [
+        10,
+        9,
+        610,
+        323
+      ],
+      "kind": "column",
+      "x": [
+        "A",
+        "B",
+        "C"
+      ],
+      "series": [
+        {
+          "name": "Source",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "Test",
+          "values": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "source": "Synthetic",
+      "x_title": "Condition",
+      "y_title": "Score",
+      "limits": [
+        0,
+        5
+      ]
+    },
+    {
+      "slide": 1,
+      "name": "line",
+      "box": [
+        640,
+        29,
+        610,
+        323
+      ],
+      "kind": "line",
+      "x": [
+        "A",
+        "B",
+        "C"
+      ],
+      "series": [
+        {
+          "name": "Source",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "Test",
+          "values": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "source": "Synthetic",
+      "x_title": "Condition",
+      "y_title": "Score",
+      "limits": [
+        0,
+        5
+      ]
+    },
+    {
+      "slide": 1,
+      "name": "bar",
+      "box": [
+        30,
+        375,
+        610,
+        323
+      ],
+      "kind": "bar",
+      "x": [
+        "A",
+        "B",
+        "C"
+      ],
+      "series": [
+        {
+          "name": "Source",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "Test",
+          "values": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "source": "Synthetic",
+      "x_title": "Score",
+      "y_title": "Condition",
+      "limits": [
+        0,
+        5
+      ]
+    },
+    {
+      "slide": 1,
+      "name": "scatter",
+      "box": [
+        664,
+        359,
+        610,
+        323
+      ],
+      "kind": "scatter",
+      "x": [
+        1,
+        2,
+        4
+      ],
+      "series": [
+        {
+          "name": "Source",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "Test",
+          "values": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "source": "Synthetic",
+      "x_title": "Time (s)",
+      "y_title": "Score",
+      "limits": [
+        0,
+        5
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "slide": 1,
+  "tolerance": 2,
+  "objects": [
+    {
+      "name": "column",
+      "x": "left",
+      "y": "upper"
+    },
+    {
+      "name": "line",
+      "x": "right",
+      "y": "upper"
+    },
+    {
+      "name": "bar",
+      "x": "left",
+      "y": "lower"
+    },
+    {
+      "name": "scatter",
+      "x": "right",
+      "y": "lower"
+    }
+  ]
+}

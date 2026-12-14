@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env*
+~$*
+*.key
+*.pem
+*.pptx
+!demonstrations/mitochondrial-transfer-pku.pptx
+!demonstrations/perforin-ferroptosis-ku.pptx

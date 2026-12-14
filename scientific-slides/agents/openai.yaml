@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Slides"
+  short_description: "Plan research talks and refine scientific plots and slides"
+  default_prompt: "Use $scientific-slides to turn my materials into a talk, starting with how involved I want to be and whether I want to upload a template or example slides for layout and color."
