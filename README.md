@@ -4,6 +4,8 @@
 
 Start with a paper, a rough PowerPoint, a folder of figures or a few sentences. Scientific Slides helps you decide what to show, when to show it and what to leave in the speaker notes. It is designed for biomedical talks and journal clubs, with guidance for other research fields.
 
+Built by **Haowen Zhou**. Feedback and suggestions are welcome! Email [hwzhou26@gmail.com](mailto:hwzhou26@gmail.com) or [open an issue](https://github.com/hwzhou4a/scientific-slides/issues).
+
 ## Try it
 
 [Download the skill ZIP](scientific-slides.zip) and extract the `scientific-slides` folder into `~/.codex/skills/`. Alternatively, copy the [skill folder](scientific-slides/) from this repository. Start a new Codex conversation and attach your materials. PowerPoint editing and rendering depend on the tools available in your environment.
