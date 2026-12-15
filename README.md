@@ -2,13 +2,13 @@
 
 **Hold your audience’s attention. Spend less of yours on slides and figures.**
 
-Give Scientific Presenter a paper, slide draft, dataset, sketch or a few sentences. It can help you tell a research story or design a figure for publication. Choose how closely you want to direct the work. It is designed for biomedical research and adapts to other fields.
+Give Scientific Presenter a paper, slide draft, dataset, sketch or a few sentences. Build a scientific talk, design a publication figure or **convert an existing figure between PowerPoint, PDF, SVG and high-resolution PNG**. Choose how closely you want to direct the work. It is designed for biomedical research and adapts to other fields.
 
 I’ll keep updating Scientific Presenter as researchers test it on new figures and presentations. [Follow the releases](https://github.com/hwzhou4a/scientific-presenter/releases) for changes.
 
 Built by **Haowen Zhou**. Feedback and suggestions are welcome! Email [hwzhou26@gmail.com](mailto:hwzhou26@gmail.com) or [open an issue](https://github.com/hwzhou4a/scientific-presenter/issues).
 
-[Presentation examples](demonstrations/SOURCES.md) · [TCGA figure gallery](demonstrations/tcga/) · [Download the skill](scientific-presenter.zip)
+[Convert figures](#convert-figures) · [Presentation examples](demonstrations/SOURCES.md) · [TCGA figure gallery](demonstrations/tcga/) · [Download the skill](scientific-presenter.zip)
 
 ## Get started
 
@@ -32,11 +32,26 @@ If you previously installed `scientific-slides`, replace the old skill folder wi
 
 Choose how much to direct. Delegate the details, review major decisions, work slide by slide or keep control of one topic. Upload a template to borrow its layout, colors or both.
 
+## Convert figures
+
+Bring an existing figure and name the format you need. Scientific Presenter uses the original layout, including panel positions, labels, line breaks and scientific notation. Ask for a rendered comparison to check the result.
+
+> Convert this PDF figure to editable PowerPoint. Keep the entire legend in one text box, preserve superscripts and subscripts, and tell me which parts remain fixed.
+
+> Export slide 3 as a live-text SVG and a 600 dpi PNG at 180 mm wide. Check that the smallest labels are legible.
+
+| Output | What you can edit |
+|---|---|
+| PowerPoint (.pptx) | Move and edit native text boxes and supported shapes. A plot image has no underlying data workbook. |
+| SVG | Edit live text and vector paths in a vector editor. |
+| PDF | Edit live text in a compatible PDF editor when the required fonts are available. |
+| PNG | Use a flat image at the requested print size, normally 600 dpi. |
+
+**Starting with a flattened PNG?** Include the original plot or data and plotting settings if available. With verified labels and clean artwork, Scientific Presenter can reconstruct editable text. A screenshot alone cannot recover hidden data or guarantee an exact match.
+
+[Conversion guide and local setup](scientific-presenter/references/fidelity.md) · [Try the sample PDF](demonstrations/simulated-assay.pdf) · [Open the editable PowerPoint example](demonstrations/simulated-assay.pptx)
+
 ## Scientific illustration
-
-A figure legend moves as one editable text box. Within it, headings, panel identifiers and scientific notation retain their own formatting.
-
-[Convert an existing figure](scientific-presenter/references/fidelity.md) between PPTX, PDF, SVG and high-resolution PNG. Preserve the source layout and check a rendered overlay. A flattened image needs verified source material for editable reconstruction. PDF text editing depends on fonts and software.
 
 > Use Scientific Presenter to make a standalone plot from these observations. Show me a dot plot and a bar plot with individual points. Let me choose the colors, then export SVG and a high-resolution PNG.
 
