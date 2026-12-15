@@ -6,6 +6,8 @@ Give Scientific Presenter a paper, slide draft, dataset, sketch or a few sentenc
 
 Built by **Haowen Zhou**. Feedback and suggestions are welcome! Email [hwzhou26@gmail.com](mailto:hwzhou26@gmail.com) or [open an issue](https://github.com/hwzhou4a/scientific-presenter/issues).
 
+[Presentation examples](demonstrations/SOURCES.md) · [TCGA figure gallery](demonstrations/tcga/) · [Download the skill](scientific-presenter.zip)
+
 ## Get started
 
 **Using a chat assistant?** [Open the standalone prompt](https://raw.githubusercontent.com/hwzhou4a/scientific-presenter/main/scientific-presenter/references/portable.txt). Paste its contents before your request or attach the [text file](scientific-presenter/references/portable.txt) and ask the assistant to follow it. This shorter guide works without an installer.
@@ -41,36 +43,67 @@ Figure requests skip the talk outline. Compare bar, dot, bar-and-dot, violin, bo
 | Single plot or diagram | SVG and high-resolution PNG, normally 600 dpi at final size |
 | Multi-panel figure | PowerPoint or PDF with a publication-style legend. Delegated export defaults to PDF. |
 
+### Four views of a TCGA cohort
+
+The [TCGA gallery](demonstrations/tcga/) compares aneuploidy scores across pathologic stages in 499 lung adenocarcinomas. Each preview highlights one plot. Open any edition for all four panels and a figure legend.
+
+| [Kyoto University](demonstrations/tcga/kyoto.pdf) | [Peking University](demonstrations/tcga/pku.pdf) |
+|---|---|
+| ![Case counts by stage](demonstrations/tcga/kyoto-panel.png) | ![Violin plots with medians and interquartile ranges](demonstrations/tcga/pku-panel.png) |
+| **[Harvard University](demonstrations/tcga/harvard.pdf)** | **[Chinese University of Hong Kong](demonstrations/tcga/cuhk.pdf)** |
+| ![Cumulative score distributions](demonstrations/tcga/harvard-panel.png) | ![Stage means with bootstrap intervals](demonstrations/tcga/cuhk-panel.png) |
+
+[PDF, SVG and 600 dpi PNG downloads](demonstrations/tcga/) · [Aggregate results](demonstrations/tcga/summary.csv) · [Reproduce the analysis](demonstrations/tcga/render.py)
+
+Data come from the [TCGA Research Network](https://www.cancer.gov/tcga) via [cBioPortal](https://www.cbioportal.org/study/summary?id=luad_tcga_pan_can_atlas_2018). This demonstration is independent of the GEO analysis in the Kyoto talk.
+
+### Individual observations and group summaries
+
 [Download the example PDF](demonstrations/simulated-assay.pdf) or [inspect the synthetic data](scientific-presenter/references/example-figure.json). The two panels use the same group colors and different summaries. All values are simulated.
 
 ![Simulated reporter activity and cell viability with a two-panel figure legend](demonstrations/simulated-assay.png)
 
 The [illustration guide](scientific-presenter/references/illustration.md) includes reproducible commands. The optional [plotting dependencies](scientific-presenter/scripts/figure-requirements.txt) are separate from the PowerPoint tools.
 
-## Two journal clubs
+## Sources and slide consistency
 
-### Can tumors pass mitochondrial defects to T cells?
+[Figure credits](scientific-presenter/references/citations.md) distinguish original artwork, adaptations, replotted values and new analyses. The workflow checks each source against the actual claim and keeps full locators in speaker notes. If the origin is uncertain, the assistant should say so.
 
-[Download the 13-slide PowerPoint](demonstrations/mitochondrial-transfer-pku.pptx) · PKU red
+The [layout guide](scientific-presenter/references/layout.md) keeps each condition recognizable across slides. It compares the axes, label sizes and spacing on neighboring slides before resizing a panel or splitting a crowded comparison.
 
-The talk starts with shared DNA variants, follows mitochondrial transfer and ends with a clinical association. On slide 5, the presenter introduces the sampling schedule before revealing the measurements.
+## Three scientific presentations
 
-![A mouse study with a sampling timeline and tumor mitochondrial DNA measurements](demonstrations/mitochondrial-transfer-pku.jpg)
+### Can gene expression distinguish tumors by recurrence status?
 
-### How can perforin trigger ferroptosis in tumor cells?
+[Kyoto University navy · 12 slides](demonstrations/luad-ku.pptx)
 
-[Download the 16-slide PowerPoint](demonstrations/perforin-ferroptosis-ku.pptx) · Kyoto navy
+The talk separates the original cohorts from the selected analysis set. Slide 10 enlarges two estimates from a dense Cox regression table. They describe associations that still need independent validation.
 
-The talk follows the evidence from tumor cell killing to iron uptake and mitochondrial damage. On slide 11, compare the micrographs before revealing the measurements together.
+![Two hazard ratios on a logarithmic scale with reported intervals and P values](demonstrations/luad-ku.png)
 
-![Paired microscopy images and measurements of mitochondrial number and volume](demonstrations/perforin-ferroptosis-ku.jpg)
+### What changed when genome editing became RNA-guided?
 
-Both examples include presenter cues and citations. Use PowerPoint slide show mode for the one-click reveals. Static views retain the complete evidence.
+[Peking University red · 16 slides](demonstrations/genome-editing-pku.pptx)
+
+The talk connects early tools to RNA guidance and questions of governance. Slide 12 enlarges two details of a review figure so the audience can compare them.
+
+![Two enlarged panels comparing base editing with prime editing](demonstrations/genome-editing-pku.png)
+
+### How can one cell line keep making the same antibody?
+
+[Harvard crimson · 9 slides](demonstrations/hybridomas-harvard.pptx)
+
+The talk builds from the original hybridoma experiments to clinical history. Slide 3 pairs the original gel with a guide to its lanes.
+
+![Hybrid cell antibody chains beside the original gel](demonstrations/hybridomas-harvard.png)
+
+Each public deck contains the live sequence and scientific credits. See [sources and reuse notes](demonstrations/SOURCES.md).
 
 ## Design choices
 
 - Give each slide a question or finding that the evidence supports.
 - Reuse published figures and original tables. Align comparable axes and data features even when image margins differ.
+- Read the smallest essential figure label at audience size. Enlarge a detail or split a comparison when needed, even if neighboring figures differ in size.
 - Keep animation rare. Reveal a second part only when the audience needs to look at the first part separately.
 - Use the [nine color studies](scientific-presenter/references/combinations.png) directly, adjust them or develop a new palette. Institutional colors are design references only. No affiliation or endorsement is implied.
 
@@ -80,4 +113,4 @@ The [optional Python helpers](scientific-presenter/references/automation.md) sup
 
 Before sharing a deck, inspect speaker notes, hidden slides, document properties, embedded workbooks and cropped image data. Use a separate public copy. Keep confidential or identifiable research material out of public repositories.
 
-These noncommercial teaching examples include selected published figure panels. Article credits and reuse conditions appear in [Sources](demonstrations/SOURCES.md). The demonstration figures are separate from the skill download.
+These noncommercial teaching examples include selected published figure panels. Article credits and reuse notes appear in [Sources](demonstrations/SOURCES.md). The demonstration figures are separate from the skill download.

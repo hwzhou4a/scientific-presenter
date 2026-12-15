@@ -56,15 +56,21 @@ Adapt [Nature’s figure specifications](https://research-figure-guide.nature.co
 - Place focal labels first, then meaningful outliers. Reserve space around the marks. Route short leaders to the correct point without crossing text or other marks. Inspect the densest areas at actual size. Move labels to an outer rail or use a linked detail panel if needed. Never remove observations to make room.
 - For native charts, keep fitted lines as separate series, preserve numeric x spacing and verify series ranges. Follow the format decision in SKILL.md.
 
-## Match the reference at the level of each figure
+## Check what the audience must read
 
-Inspect the original citation runs, including punctuation, journal abbreviation, italics, font size, color and alignment. Reuse them when possible. If no citation style is supplied, use the first author’s surname and initials, *et al.* where appropriate, the italicized journal abbreviation and the publication year, separated by commas. For two authors, name both. Keep author names and the year upright. Use 14 pt Arial in muted gray (#757070) as a starting point. Use only verified source details. For non-journal sources, use the creator, dataset or work title and version or date when available. Right-align the credit below the figure it supports. Match the right edge of the visible evidence and share a citation baseline across companion panels. Separate sources under their respective panels. A single source for one composite can appear once. For unchanged panels from a paper credited on the cover, follow the reference’s convention for repeated citations and retain full provenance in notes. Keep the page number separate.
+At the intended viewing size, read the smallest essential tick, legend, panel label, unit and statistic without zooming. Check embedded artwork as well as editable type. On a conventional widescreen slide aim for an apparent 14–16 pt for key labels, larger for a large room. Compare to live type at the same zoom. Pixel resolution alone cannot make a small label readable.
 
-### Credit redrawn and adapted figures
+If a label fails, remove unused margins and redundant explanation first. Enlarge the decisive view or split by question while keeping essential comparisons together. For a dense original, pair a faithful enlarged detail with the complete credited source in backup, preserving relevant keys, axes, scale bars, units and context. Alternatively set a few verified labels in editable type or replot verified values when allowed. Never extrapolate missing characters. If the source itself is blurry, request a sharper copy or flag the limitation.
 
-Give each modified figure a visible credit directly below its panel, even when the paper appears on the cover. Use “Replotted from” for reported numbers drawn anew, “Adapted from” for changed designs, and “Analysis of” for a new calculation. Distinguish a supplied summary table from an original published table. If the source table sits alongside the plot, “Replotted from the table at right” can point to its adjacent full credit. If the plot moves, carry the full credit with it.
+Keep an overview at a smaller scale only when the audience needs its pattern alone. Make every detail you expect them to read accessible on the live path. Do not rely on presenter zoom. Restore alignment and compare adjacent slides after resizing. Allow purposeful scale changes when uniform size would obscure evidence.
 
-In notes, identify the actual source file, slide, table, figure or data range when known, include a verified reference or DOI when available, and state what changed. Distinguish new analysis from transcription. If provenance is incomplete, ask for the missing source or identify the material as supplied. Never imply the publication contains a chart or table created for the presentation. Respect confidentiality for unpublished material.
+## Keep related slides visually continuous
+
+Set a reference slide per comparison. Record group names, order, hue, marker, line, secondary tint, units, axis range and tick interval once. Keep these stable across plots, diagrams, legends, tables, notes, workbooks and backup. Keep related contrasts in the same family. Distinguish conditions from directions of change. Preserve published encodings and add a local key if they conflict with the surrounding deck.
+
+Compare the preceding, current and following slides at the same zoom. Measure the internal plot height, apparent tick text, marks, scale bars, main baselines and occupied evidence area. Treat a conspicuous size jump as a review prompt. Keep a single panel near the established scale with breathing room or meaningful context. Split an overloaded grid at a scientific boundary, share repeated keys or move secondary views to backup before shrinking. Combine sparse slides only if they answer one question. Preserve useful emphasis and explain necessary changes of scale. Check live and backup sequences separately.
+
+Use [figure credits](citations.md) under the visible evidence. Reserve space before sizing the panels.
 
 ### Align the evidence
 

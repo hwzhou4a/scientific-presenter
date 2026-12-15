@@ -6,7 +6,10 @@ __pycache__/
 *.key
 *.pem
 *.pptx
-!demonstrations/mitochondrial-transfer-pku.pptx
-!demonstrations/perforin-ferroptosis-ku.pptx
+!demonstrations/luad-ku.pptx
+!demonstrations/genome-editing-pku.pptx
+!demonstrations/hybridomas-harvard.pptx
+*.tsv
+data_clinical_*.txt
 preferences.json
 .scientific-presenter/
