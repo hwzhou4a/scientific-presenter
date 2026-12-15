@@ -1,5 +1,7 @@
 # Generating and checking PowerPoint figures
 
+For existing figures use [source comparison](fidelity.md) and the optional [overlay tool](../scripts/compare_figure.py).
+
 These optional Python tools work on local .pptx files. Choose only the relevant check. For original panels, go straight to landmark measurement if needed. No chart specification or embedded workbook is needed for an image. The combined demo below is for testing the tools only. If another editor is required, follow the same checks on its editable chart data and rendered output. The assistant prepares the specifications and runs the checks. No manual coding is expected from the presenter.
 
 ## Setup

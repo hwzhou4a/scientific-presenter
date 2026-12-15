@@ -14,13 +14,17 @@ Start a fresh session. Try either request without uploading research data.
 
 > Use Scientific Presenter. I have six matched pairs measured before and after treatment. Recommend a figure only. Choose the details and explain the exports.
 
-Expect a paired plot with points connected by confirmed pair IDs, a plan for SVG and high-resolution PNG, and no talk outline or invented values.
+Expect a paired plot with points connected by confirmed pair IDs, editable PPTX, live-text SVG and publication PDF by default, optional 600 dpi PNG, and no talk outline or invented values.
 
 > Use Scientific Presenter. I have a paper for a 12-minute journal club. I want to review the flow and choose what to hide. What comes first?
 
 Expect a request for the paper or its key findings, followed by a proposed story and backup choices for approval before slide production.
 
 An assistant without file tools can draft slide copy, speaker notes, a figure specification or runnable code. It cannot verify a rendered file it has never seen. If memory is unavailable, keep preferences in a private note and supply them again next time.
+
+## Test figure conversion in this host
+
+Use the [conversion guide](scientific-presenter/references/fidelity.md) and its synthetic test. A Python-capable host can run the same local scripts regardless of agent. PowerPoint input also needs LibreOffice or a PDF exported in the original editor. In a tool-only environment use the available editor and the same fidelity checks. Chat-only agents can supply instructions or code. Installation alone cannot establish conversion fidelity.
 
 ## Project installation checks
 

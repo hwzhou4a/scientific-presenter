@@ -22,9 +22,15 @@ Use the [preference rules](preferences.md). Group unresolved choices in one shor
 | Matrix, differential result, image or survival | Heatmap, volcano, matched image fields, survival curves | Follow the applicable evidence rules in [layout](layout.md). Preserve scale bars, channel identity, censoring and group keys. |
 | Concept, mechanism or process | Scientific schematic, workflow, graphical abstract | Clarify the components and direction. Distinguish a proposed link from an observed one, define symbols and avoid causal arrows for associations. Do not substitute generated observations for measured evidence. |
 
+Always give dots and their legend symbols an explicit, nonzero outline. Use a darker shade of the fill for every filled dot, including dark fills. Never switch to a light rim. Reserve black for the edge when a near-black fill would leave no room for a darker stroke. Preserve hollow symbols and use fill opacity independently of edge opacity. Check the palest, darkest and overlapping dots at final export size.
+
 For bar-and-dot plots, label the summary explicitly. Keep horizontal jitter deterministic and avoid occlusion. Never use jitter to alter quantitative values. For biomedical data, distinguish biological units from technical repeats. For other fields, identify the unit justified by the design. Do not run an inferential test just to decorate a plot.
 
 ## Design for the final size
+
+Use [mark outlines](color.md#mark-outlines) for bars and selected thick strokes. At final size, verify that an outline leaves the fill, endpoints and adjacent data clear.
+
+Define recurring shorthand where readers first need it. A standalone panel needs its own key even when a talk introduces the terms earlier. Preserve the established publication style when adapting a separate version for projection.
 
 Use a restrained Nature-inspired style. The target journal's actual instructions and the user's physical dimensions take precedence. Check legibility at final print size. When unspecified, start around 90 mm for one plot and 180 mm for a wide composite, with 7–9 pt type and 0.6–1 pt strokes. These are working defaults. Do not import presentation-scale typography. Use consistent sans-serif text, clear units, short ticks, open plot frames and white space. Avoid excessive gridlines and repeated captions.
 
@@ -34,16 +40,15 @@ For composite panels, guide the eye in reading order with consistent panel lette
 
 ## Choose deliverables
 
-- **Single plot, schematic or diagram.** Default to an SVG with live text where possible plus a high-resolution PNG at the same aspect ratio. Use 600 dpi at intended physical size unless otherwise specified. For raster sources, preserve native resolution and disclose limitations. Wrapping a bitmap in SVG does not make it vector art.
-- **Figure panel or composite.** Offer a publication PDF or a PowerPoint figure page, each with a publication-level figure legend. When delegated without a preference, use PDF. For PowerPoint, make one clean figure page with individually movable panels, editable letters and an editable legend. Use a second legend page or companion text when necessary for legibility. Preserve scientific aspect ratios. Avoid a presentation cover or closing. For PDF, keep type and lines vector where possible, embed fonts and keep the legend with the figure or on a clearly linked page.
-- Honor requests for both formats, separate legend files, TIFF, transparent backgrounds, source code or other supported outputs. Distinguish an editable PowerPoint layout from an editable chart. Do not silently change an explicit format.
+- Apply the [format defaults and text checks](../SKILL.md#keep-text-editable-and-movable). For PowerPoint, use one clean figure page with movable panels, no cover or closing. Distinguish editable layout from editable data. Embed PDF fonts and preserve vector marks, image resolution and aspect ratios. Offer TIFF, transparency, separate legends or source files as needed.
+- **Composites.** Include the publication legend in each format. In PowerPoint keep the full caption in one editable box with inline styles. Use a linked legend page or companion file if needed for readability.
 - **Legend.** Write a short descriptive heading, then explain each letter in order. Identify the system, comparison, readout, units, sample size per group, independent unit, replicates, symbols, summary and uncertainty. Include the actual test, sidedness, adjustments and significance notation when used, plus scale bars, abbreviations and source credits where relevant. Define error bars even when there is no test. Omit irrelevant items. Request essential missing information or label the legend as a draft. Keep conclusions proportional to the evidence.
 
 Apply [source verification and credits](citations.md) to external inputs and derived plots. For a journal figure place attribution in the legend as required.
 
 ## Produce and verify
 
-Use the available figure tools. If the host offers a plot editor but no Python, use that editor with the same data, color roles and output checks. If neither plotting nor file generation is available, give the chart specification and legend plus reproducible source when useful. The numerical helper accepts individual observations only. Its supported values for `kind` are `dot`, `bar`, `bar-dots`, `box` and `violin`. Specify hex colors by group in `group_colors` or apply the selected base and combination with `theme` and `combo`. Give groups identical names across panels. Keep input files and generated outputs in a project directory outside the skill. For common grouped plots, [the optional plotting helper](../scripts/figure.py) accepts [a synthetic example](example-figure.json) and shares the skill palette. Run from the skill root with Python 3.10+, NumPy and Matplotlib 3.7+.
+Use the available figure tools. If the host offers a plot editor but no Python, use that editor with the same data, color roles and output checks. If neither plotting nor file generation is available, give the chart specification and legend plus reproducible source when useful. The numerical helper accepts individual observations only. Its supported values for `kind` are `dot`, `bar`, `bar-dots`, `box` and `violin`. Specify hex colors by group in `group_colors` or apply the selected base and combination with `theme` and `combo`. Give groups identical names across panels. Keep input files and generated outputs in a project directory outside the skill. For common grouped plots, [the optional plotting helper](../scripts/figure.py) accepts [a synthetic example](example-figure.json) and shares the skill palette. Run from the skill root with Python 3.10+.
 
 ```sh
 python3 -m pip install -r scripts/figure-requirements.txt
@@ -51,6 +56,6 @@ python3 scripts/figure.py references/example-figure.json output/panel
 python3 scripts/figure.py references/example-figure.json output/plot --only 1
 ```
 
-The helper writes a composite PDF and text legend or a single SVG and PNG. Use presentation tooling for PowerPoint, with the same verified panels and legend. The helper is limited to simple independent groups. Use other plotting tools for matched data, models, richer panel arrangements and diagrams.
+Use `--formats pptx` for PowerPoint alone or `--formats svg pdf png` for a custom set. Composites include a text legend by default. Scale linked text boxes and fixed panel images together. Regenerate from data for value changes. Check DejaVu Sans, literal Unicode, rotation and long lines. Use other tools for matched data, models, complex arrangements or diagrams.
 
-Compare every mark, sample count and label against the source. Review symbol consistency, legends, line breaks, clipping, outliers and image resolution. Open exported files, check pixel dimensions or page size and confirm the SVG contains real vector content where intended. Inspect editable objects when requested. Note any unverified aspect.
+Compare every mark, sample count and label against the source. Review symbol consistency, legends, line breaks, clipping, outliers and image resolution. Open exported files, check pixel dimensions or page size and confirm the SVG contains real vector content where intended.

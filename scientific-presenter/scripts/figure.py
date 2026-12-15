@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from palette import palette
+from palette import palette, outlined, mix
 
 def require(ok, message):
     if not ok:
@@ -23,6 +23,7 @@ def draw(ax, panel, colors, styles, letter):
     require(panel.get('ylabel') and panel.get('title'), 'Supply title and y-axis label with units')
     for i, (label, data) in enumerate(groups.items()):
         color = styles[label]
+        face, edge = outlined(matplotlib.colors.to_hex(color))
         values = np.asarray(data, dtype=float)
         require(values.ndim == 1 and values.size and np.isfinite(values).all(),
                 'Provide finite individual observations for '+label)
@@ -36,13 +37,18 @@ def draw(ax, panel, colors, styles, letter):
                        boxprops=dict(color=color), whiskerprops=dict(color=color),
                        capprops=dict(color=color), medianprops=dict(color=colors['ink']))
         if kind in ('bar', 'bar-dots'):
-            ax.bar(x, values.mean(), width=.58, color=matplotlib.colors.to_rgba(color,.18),
-                   edgecolor=color, linewidth=.9)
+            # A lighter bar leaves room for individual points in the same hue.
+            overlay = kind == 'bar-dots'
+            tint = mix(face, "FFFFFF", .80 if overlay else .52)
+            _, border = outlined(face, "bar")
+            ax.bar(x, values.mean(), width=.58, facecolor=tint,
+                   edgecolor=mix(face, border, .45) if overlay else border, linewidth=.65 if overlay else .75)
         if kind != 'bar':
             offsets = np.random.default_rng(923+i).uniform(-.13,.13,len(values))
             if len(values)==1:
                 offsets[:] = 0
-            ax.scatter(x+offsets,values,s=12,color=color,edgecolor='white',linewidth=.35,
+            rgba = matplotlib.colors.to_rgba(face, matplotlib.colors.to_rgba(color)[3])
+            ax.scatter(x+offsets,values,s=15,facecolor=tuple(rgba),edgecolor=edge,linewidth=.6,
                        marker=['o','s','^','D','v','P'][i],zorder=3)
         if kind in ('dot','violin'):
             ax.plot([x-.21,x+.21],[np.median(values)]*2,color=colors['ink'],lw=1.2,zorder=4)
@@ -70,7 +76,16 @@ def draw(ax, panel, colors, styles, letter):
     if not letter: return ''
     return f"{letter}  {panel['caption']} {desc[kind]} {counts}."
 
-def render(spec,stem,only):
+DEFAULT_FORMATS = ('pptx', 'svg', 'pdf')
+FORMATS = DEFAULT_FORMATS + ('png', 'txt')
+
+def render(spec,stem,only,pptx=None,*,formats=None):
+    selected = set(DEFAULT_FORMATS if formats is None else formats)
+    if pptx is True:
+        selected.add('pptx')
+    elif pptx is False:
+        selected.discard('pptx')
+    require(selected and selected.issubset(FORMATS),'Choose a supported format')
     colors=palette(spec.get('theme','kyoto'),spec.get('combo'))
     panels=spec['panels']
     require(1<=len(panels)<=4,'Provide one to four panels')
@@ -88,7 +103,7 @@ def render(spec,stem,only):
     require(40<=width<=400 and 72<=dpi<=1200,'Check width in mm and PNG dpi')
     cols=1 if single else 2
     rows=(len(panels)+cols-1)//cols
-    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'svg.fonttype':'none',
+    plt.rcParams.update({'text.parse_math':False,'font.family':'DejaVu Sans','font.size':8,'svg.fonttype':'none',
         'pdf.fonttype':42,'axes.linewidth':.7,'axes.edgecolor':colors['axis'],
         'text.color':colors['ink'],'axes.labelcolor':colors['ink'],
         'xtick.color':colors['ink'],'ytick.color':colors['ink']})
@@ -102,10 +117,8 @@ def render(spec,stem,only):
         legend.append(caption)
     fig.tight_layout(pad=1.35,w_pad=2.3,h_pad=2)
     stem.parent.mkdir(parents=True,exist_ok=True)
-    if single:
-        fig.savefig(str(stem)+'.svg',metadata={'Date':None})
-        fig.savefig(str(stem)+'.png',dpi=dpi)
-    else:
+    require(not (single and 'txt' in selected), 'Text legend export needs a composite')
+    if not single:
         lines=[spec['heading'],*legend,spec['methods']]
         wrapped=[textwrap.fill(line,max(20,int(width/25.4*15))) for line in lines]
         gap=.075
@@ -120,17 +133,29 @@ def render(spec,stem,only):
         for i,(s,d) in enumerate(zip(wrapped,distance)):
             fig.text(.048,y/(prev+extra),s,va='top',fontsize=8,weight='bold' if i==0 else 'normal')
             y-=d
+        if formats is None or 'txt' in selected:
+            Path(str(stem)+'.txt').write_text('\n\n'.join(lines)+'\n',encoding='utf-8')
+    if 'pdf' in selected:
         fig.savefig(str(stem)+'.pdf',metadata={'CreationDate':None,'ModDate':None})
-        Path(str(stem)+'.txt').write_text('\n\n'.join(lines)+'\n',encoding='utf-8')
+    if 'svg' in selected:
+        fig.savefig(str(stem)+'.svg',metadata={'Date':None})
+    if 'png' in selected:
+        fig.savefig(str(stem)+'.png',dpi=dpi)
+    if 'pptx' in selected:
+        from figure_pptx import export
+        export(fig, str(stem)+'.pptx', dpi)
     plt.close(fig)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('spec',type=Path)
     parser.add_argument('stem',type=Path)
-    parser.add_argument('--only',type=int,help='One-based panel number for SVG and PNG')
+    parser.add_argument('--only',type=int,help='Export one panel by its one-based index')
+    parser.add_argument('--formats',nargs='+',choices=FORMATS,
+                        help='Default: pptx svg pdf plus txt for composites. PNG is optional.')
+    parser.add_argument('--pptx',action='store_true',default=None,help=argparse.SUPPRESS)
     args=parser.parse_args()
     try:
-        render(json.loads(args.spec.read_text(encoding='utf-8')),args.stem,args.only)
+        render(json.loads(args.spec.read_text(encoding='utf-8')),args.stem,args.only,args.pptx,formats=args.formats)
     except (ValueError,TypeError,KeyError) as exc:
         parser.error(str(exc))

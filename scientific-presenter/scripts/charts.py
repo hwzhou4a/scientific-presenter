@@ -3,7 +3,7 @@ import argparse,json,math,re
 from io import BytesIO
 from slide_io import (ET,ZipFile,NS,A,C,P,PKG,CT,R,xml,dump,slide,target,find,objects,
                       relfile,require,save,Path)
-from palette import palette
+from palette import palette, outlined
 
 def check_spec(spec):
     require(spec.get('charts'),'Provide at least one chart')
@@ -48,16 +48,17 @@ def make(item,theme):
     n=len(item['x'])
     for j,s in enumerate(item['series'],1):
         color=theme[s.get('role',['primary','comparison','third'][j-1])]
+        color,edge=outlined(color,'bar' if kind in ('bar','column') else 'dot')
         fmt=w.add_format({'font_name':'Arial','bold':True,'bottom':2,'bottom_color':color})
         data.write_string(0,j,s['name'],fmt)
         data.write_column(1,j,s['values'],body)
         opts={'name':['Data',0,j],'categories':['Data',1,0,n,0],'values':['Data',1,j,n,j]}
         if kind in ('column','bar'):
-            opts.update(fill={'color':color},border={'color':color},gap=85,overlap=-30)
+            opts.update(fill={'color':color},border={'color':edge,'width':.75},gap=85,overlap=-30)
         else:
             opts.update(line={'none':True} if kind=='scatter' else {'color':color,'width':1.6},
                         marker={'type':['circle','square','diamond'][j-1],'size':6,
-                                'fill':{'color':color},'border':{'color':color}})
+                                'fill':{'color':color},'border':{'color':edge,'width':.75}})
         chart.add_series(opts)
     font={'name':'Arial','size':14,'color':theme['ink']}
     for axis,title in [('x',item['x_title']),('y',item['y_title'])]:

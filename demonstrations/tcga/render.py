@@ -15,7 +15,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "scientific-presenter" / "scripts"))
-from palette import mix, palette
+from palette import mix, palette, outlined
 
 REF = "d5f07cdbc33a25089222f91c6ec07a972da783a4"
 URL = f"https://media.githubusercontent.com/media/cBioPortal/datahub/{REF}/public/luad_tcga_pan_can_atlas_2018/"
@@ -99,7 +99,8 @@ def render(key, data, bounds):
         ax.set_xlim(-.58,3.58)
         ax.set_xlabel("Pathologic stage")
     counts = list(map(len, data))
-    a.bar(x, counts, width=.61, color=colors)
+    a.bar(x, counts, width=.61, color=colors, linewidth=.6,
+          edgecolor=[outlined(co, "bar")[1] for co in colors])
     a.set(ylim=(0,323), yticks=[0,100,200,300], ylabel="Cases")
     b.set(ylim=(-1,34), yticks=[0,10,20,30], ylabel="Aneuploidy score")
     c.set(xlim=(-1,33), ylim=(-.02,1.04), xlabel="Aneuploidy score", ylabel="Cases at or below score")
@@ -110,13 +111,16 @@ def render(key, data, bounds):
         v = b.violinplot(y,[i],widths=.83,showextrema=False,bw_method="scott")["bodies"][0]
         v.set(facecolor=mix(co,"ffffff",.69), edgecolor=co, linewidth=.85, alpha=1)
         lo, med, hi = np.percentile(y,[25,50,75])
-        b.plot([i,i],[lo,hi],lw=3.5,color=co)
+        # A fine rim on the interquartile stroke. Butt caps preserve both quartiles.
+        for width, shade in [(3.5, outlined(co, "line")[1]), (2.7, co)]:
+            b.plot([i,i],[lo,hi],lw=width,color=shade,solid_capstyle="butt")
         b.plot(i,med,"o",ms=4.2,mec=ink,mew=.65,mfc="white")
         xx = np.arange(-1,34)
         c.step(xx,np.searchsorted(np.sort(y),xx,side="right")/len(y),where="post",
                color=co,lw=1.3,ls=["-","--",":","-."][i],label=STAGES[i])
         m = y.mean()
-        d.errorbar(i,m,yerr=[[m-ci[0]],[ci[1]-m]],fmt="o",ms=5,capsize=3,lw=1.45,color=co)
+        d.errorbar(i,m,yerr=[[m-ci[0]],[ci[1]-m]],fmt="o",ms=5,capsize=3,lw=1.45,color=co,
+                   markeredgecolor=outlined(co)[1],markeredgewidth=.6)
     c.legend(loc="upper left",frameon=False,ncol=2,fontsize=7,handlelength=2,
              columnspacing=.7,handletextpad=.4,borderaxespad=.2)
     fig.text(.044,.142,"Figure 1.  Aneuploidy scores overlap across pathologic stages.",weight="bold",fontsize=9,color=anchor)

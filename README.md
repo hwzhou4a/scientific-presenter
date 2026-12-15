@@ -4,6 +4,8 @@
 
 Give Scientific Presenter a paper, slide draft, dataset, sketch or a few sentences. It can help you tell a research story or design a figure for publication. Choose how closely you want to direct the work. It is designed for biomedical research and adapts to other fields.
 
+I’ll keep updating Scientific Presenter as researchers test it on new figures and presentations. [Follow the releases](https://github.com/hwzhou4a/scientific-presenter/releases) for changes.
+
 Built by **Haowen Zhou**. Feedback and suggestions are welcome! Email [hwzhou26@gmail.com](mailto:hwzhou26@gmail.com) or [open an issue](https://github.com/hwzhou4a/scientific-presenter/issues).
 
 [Presentation examples](demonstrations/SOURCES.md) · [TCGA figure gallery](demonstrations/tcga/) · [Download the skill](scientific-presenter.zip)
@@ -32,6 +34,10 @@ Choose how much to direct. Delegate the details, review major decisions, work sl
 
 ## Scientific illustration
 
+A figure legend moves as one editable text box. Within it, headings, panel identifiers and scientific notation retain their own formatting.
+
+[Convert an existing figure](scientific-presenter/references/fidelity.md) between PPTX, PDF, SVG and high-resolution PNG. Preserve the source layout and check a rendered overlay. A flattened image needs verified source material for editable reconstruction. PDF text editing depends on fonts and software.
+
 > Use Scientific Presenter to make a standalone plot from these observations. Show me a dot plot and a bar plot with individual points. Let me choose the colors, then export SVG and a high-resolution PNG.
 
 > Use Scientific Presenter to assemble these results into a two-panel publication figure. Choose the display and palette for me. Include the figure legend and send a PDF.
@@ -40,8 +46,8 @@ Figure requests skip the talk outline. Compare bar, dot, bar-and-dot, violin, bo
 
 | Deliverable | Default output |
 |---|---|
-| Single plot or diagram | SVG and high-resolution PNG, normally 600 dpi at final size |
-| Multi-panel figure | PowerPoint or PDF with a publication-style legend. Delegated export defaults to PDF. |
+| Single plot or diagram | Editable PowerPoint, live-text SVG and publication PDF |
+| Multi-panel figure | Editable PowerPoint, live-text SVG and publication PDF, each with a figure legend |
 
 ### Four views of a TCGA cohort
 
@@ -59,7 +65,7 @@ Data come from the [TCGA Research Network](https://www.cancer.gov/tcga) via [cBi
 
 ### Individual observations and group summaries
 
-[Download the example PDF](demonstrations/simulated-assay.pdf) or [inspect the synthetic data](scientific-presenter/references/example-figure.json). The two panels use the same group colors and different summaries. All values are simulated.
+[Edit the labels in PowerPoint](demonstrations/simulated-assay.pptx), [open the live-text SVG](demonstrations/simulated-assay.svg), [download the example PDF](demonstrations/simulated-assay.pdf) or [inspect the synthetic data](scientific-presenter/references/example-figure.json). The two panels use the same group colors and different summaries. All values are simulated.
 
 ![Simulated reporter activity and cell viability with a two-panel figure legend](demonstrations/simulated-assay.png)
 
@@ -104,8 +110,11 @@ Each public deck contains the live sequence and scientific credits. See [sources
 - Give each slide a question or finding that the evidence supports.
 - Reuse published figures and original tables. Align comparable axes and data features even when image margins differ.
 - Read the smallest essential figure label at audience size. Enlarge a detail or split a comparison when needed, even if neighboring figures differ in size.
+- Give dots and bars darker edges that match their fills. Use a fine rim on broad strokes only when it improves separation. See [mark outlines](scientific-presenter/references/color.md#mark-outlines).
 - Keep animation rare. Reveal a second part only when the audience needs to look at the first part separately.
 - Use the [nine color studies](scientific-presenter/references/combinations.png) directly, adjust them or develop a new palette. Institutional colors are design references only. No affiliation or endorsement is implied.
+
+New slides and figures keep authored text individually editable and movable. Labels embedded in original source images stay intact. The grouped plot helper places native PowerPoint text over fixed plot marks. Select any subset with `--formats`, for example `--formats pptx` or `--formats svg pdf png`. PNG is optional.
 
 The [optional Python helpers](scientific-presenter/references/automation.md) support axis alignment, editable charts and validation. Install their [dependencies](scientific-presenter/scripts/requirements.txt) only when needed.
 

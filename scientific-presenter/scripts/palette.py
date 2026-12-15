@@ -27,6 +27,16 @@ def contrast(a,b):
     x,y = sorted((lum(a),lum(b)))
     return (y+.05)/(x+.05)
 
+def outlined(color, kind="dot"):
+    """Return a hex interior and a darker opaque edge for a filled mark."""
+    strength = {"dot": .54, "bar": .30, "line": .36}[kind]
+    channels = rgb(color)
+    # Leave room for a darker edge even for an explicitly black fill.
+    lift = max(0, 26 - max(channels))
+    face = "#" + "".join(f"{v + lift:02X}" for v in channels)
+    edge = mix(face, "000000", strength if max(channels) >= 64 else .85)
+    return face, edge
+
 def mark(h, ink):
     # Keep the original hue when possible. Darken only as much as needed on white.
     return next(c for c in (mix(h,ink,i/100) for i in range(101))

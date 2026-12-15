@@ -6,6 +6,7 @@ __pycache__/
 *.key
 *.pem
 *.pptx
+!demonstrations/simulated-assay.pptx
 !demonstrations/luad-ku.pptx
 !demonstrations/genome-editing-pku.pptx
 !demonstrations/hybridomas-harvard.pptx
